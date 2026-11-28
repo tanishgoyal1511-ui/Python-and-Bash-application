@@ -1,0 +1,19 @@
+dataset,algorithm,Avg WT,Avg TAT,Avg RT,CPU %,Thrpt/unit,Ctx sw
+small (classic),FCFS,8.75,15.25,8.75,100.0,0.154,3
+small (classic),SJF (non-preemptive),7.75,14.25,7.75,100.0,0.154,3
+small (classic),SRTF (preemptive SJF),6.5,13.0,4.25,100.0,0.154,4
+small (classic),Priority (non-preemptive),7.75,14.25,7.75,100.0,0.154,3
+small (classic),Priority (preemptive),6.5,13.0,4.25,100.0,0.154,4
+small (classic),Round Robin (q=3),13.5,20.0,3.0,100.0,0.154,9
+mixed (with idle gap),FCFS,5.375,10.0,5.375,97.368,0.211,7
+mixed (with idle gap),SJF (non-preemptive),3.5,8.125,3.5,97.368,0.211,7
+mixed (with idle gap),SRTF (preemptive SJF),3.375,8.0,2.75,97.368,0.211,9
+mixed (with idle gap),Priority (non-preemptive),4.0,8.625,4.0,97.368,0.211,7
+mixed (with idle gap),Priority (preemptive),3.75,8.375,3.125,97.368,0.211,9
+mixed (with idle gap),Round Robin (q=3),5.625,10.25,3.0,97.368,0.211,13
+stress (20 random),FCFS,42.8,49.35,42.8,99.242,0.152,19
+stress (20 random),SJF (non-preemptive),29.45,36.0,29.45,99.242,0.152,19
+stress (20 random),SRTF (preemptive SJF),27.4,33.95,23.8,99.242,0.152,21
+stress (20 random),Priority (non-preemptive),42.3,48.85,42.3,99.242,0.152,19
+stress (20 random),Priority (preemptive),42.35,48.9,38.95,99.242,0.152,22
+stress (20 random),Round Robin (q=3),53.35,59.9,19.95,99.242,0.152,50

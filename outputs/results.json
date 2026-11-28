@@ -1,0 +1,15 @@
+{
+  "observations": [
+    "CPU/small (classic): lowest avg waiting = SRTF (preemptive SJF) (6.50); highest = Round Robin (q=3) (13.50); best response = Round Robin (q=3) (3.00).",
+    "CPU/mixed (with idle gap): lowest avg waiting = SRTF (preemptive SJF) (3.38); highest = Round Robin (q=3) (5.62); best response = SRTF (preemptive SJF) (2.75).",
+    "CPU/mixed (with idle gap): utilisation is 97.4% for every algorithm because the CPU idles during the arrival gap; utilisation depends on the workload, not the policy.",
+    "CPU/stress (20 random): lowest avg waiting = SRTF (preemptive SJF) (27.40); highest = Round Robin (q=3) (53.35); best response = Round Robin (q=3) (19.95).",
+    "CPU/RR sweep: q=1 gives 130 context switches and avg response 7.05; q=10 gives 24 switches and avg response 37.10 - small quanta favour response time but cost overhead.",
+    "MEM/locality: with 3 frames faults are FIFO=143, LRU=139, Clock=141, Optimal=100; Optimal is the lower bound.",
+    "MEM/Belady: FIFO faults rise from 9 (3 frames) to 10 (4 frames) - Belady's anomaly; LRU (a stack algorithm) never shows it.",
+    "MEM/fit: First fit places 3/4 requests; Best fit places 4/4 requests; Worst fit places 3/4 requests - best fit succeeds where first/worst fit strand the largest request.",
+    "DEADLOCK: Banker's algorithm grants safe requests and refuses requests that exceed max claims, exceed availability, or lead to unsafe states. The detection algorithm is authoritative; a wait-for cycle is only indicative when resources have several instances (detection_ok shows a cycle but no deadlock).",
+    "DISK/classic (8 req): best = SSTF (236 cyl), worst = FCFS (640 cyl).",
+    "DISK/random (60 req): best = SSTF = SCAN = LOOK (297 cyl), worst = FCFS (3995 cyl)."
+  ]
+}

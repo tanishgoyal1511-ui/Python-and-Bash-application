@@ -1,0 +1,301 @@
+=== OS Resource-Management Simulator v1.0.0 ===
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Invalid choice - please enter a number from the menu.
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Invalid choice - please enter a number from the menu.
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+Workload source:
+ 1) Sample small   2) Sample mixed   3) Load file (.json/.csv)
+ 4) Enter manually   5) Live host processes (Bash)
+Choice [1]: RR time quantum [2]: Show Gantt charts? (y/n) [y]: 
+Input workload
++-----+---------+-------+----------+
+| PID | Arrival | Burst | Priority |
++-----+---------+-------+----------+
+| P1  | 0       | 8     | 3        |
+| P2  | 1       | 4     | 1        |
+| P3  | 2       | 9     | 4        |
+| P4  | 3       | 5     | 2        |
++-----+---------+-------+----------+
+
+Scheduling comparison (RR quantum = 2)
++---------------------------+--------+---------+--------+--------+------------+--------+
+| Algorithm                 | Avg WT | Avg TAT | Avg RT | CPU %  | Thrpt/unit | Ctx sw |
++---------------------------+--------+---------+--------+--------+------------+--------+
+| FCFS                      | 8.75   | 15.25   | 8.75   | 100.00 | 0.15       | 3      |
+| SJF (non-preemptive)      | 7.75   | 14.25   | 7.75   | 100.00 | 0.15       | 3      |
+| SRTF (preemptive SJF)     | 6.50   | 13.00   | 4.25   | 100.00 | 0.15       | 4      |
+| Priority (non-preemptive) | 7.75   | 14.25   | 7.75   | 100.00 | 0.15       | 3      |
+| Priority (preemptive)     | 6.50   | 13.00   | 4.25   | 100.00 | 0.15       | 4      |
+| Round Robin (q=2)         | 12.75  | 19.25   | 2.00   | 100.00 | 0.15       | 12     |
++---------------------------+--------+---------+--------+--------+------------+--------+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+Workload source:
+ 1) Sample small   2) Sample mixed   3) Load file (.json/.csv)
+ 4) Enter manually   5) Live host processes (Bash)
+Choice [1]: Enter 'pid arrival burst [priority]' per line (blank line to finish)
+  >   >   > Input error: P2 burst must be >= 1, got 0
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+ 1) Page replacement  2) Belady's anomaly demo  3) Contiguous allocation
+Choice [1]: Reference string (space/comma separated, blank = sample): Frames [3]: Show step trace? (y/n) [n]: 
+Page replacement on 20 references
++-----------+--------+--------+------+------------+
+| Algorithm | Frames | Faults | Hits | Fault rate |
++-----------+--------+--------+------+------------+
+| FIFO      | 3      | 15     | 5    | 75.0%      |
+| LRU       | 3      | 12     | 8    | 60.0%      |
+| Optimal   | 3      | 9      | 11   | 45.0%      |
+| Clock     | 3      | 14     | 6    | 70.0%      |
++-----------+--------+--------+------+------------+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+ 1) Page replacement  2) Belady's anomaly demo  3) Contiguous allocation
+Choice [1]: 
+FIFO on 1,2,3,4,1,2,5,1,2,3,4,5
++--------+------+-----+
+| Frames | FIFO | LRU |
++--------+------+-----+
+| 1      | 12   | 12  |
+| 2      | 12   | 12  |
+| 3      | 9    | 10  |
+| 4      | 10   | 8   |
+| 5      | 5    | 5   |
+| 6      | 5    | 5   |
++--------+------+-----+
+FIFO faults INCREASE when frames go from 3 to 4 (Belady's anomaly).
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+ 1) Page replacement  2) Belady's anomaly demo  3) Contiguous allocation
+Choice [1]: Partition sizes (blank = sample): 
+Partitions: [100, 500, 200, 300, 600]
++-----------+--------------------------------------------+----------+----------+--------+-------------+
+| Strategy  | Placement                                  | Int.frag | Ext.frag | Util % | Unallocated |
++-----------+--------------------------------------------+----------+----------+--------+-------------+
+| First fit | P1->part1, P2->part4, P3->part2, P4->none  | 559      | 400      | 43.59  | P4          |
+| Best fit  | P1->part3, P2->part1, P3->part2, P4->part4 | 433      | 0        | 68.65  | -           |
+| Worst fit | P1->part4, P2->part1, P3->part3, P4->none  | 659      | 300      | 43.59  | P4          |
++-----------+--------------------------------------------+----------+----------+--------+-------------+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: JSON file (blank = sample banker.json): 
+ 1) Safety check  2) Resource request  3) Deadlock detection
+Choice [1]: 
+Available = [3, 3, 2]
++---------+------------+-----------+-----------+
+| Process | Allocation | Max       | Need      |
++---------+------------+-----------+-----------+
+| P0      | [0, 1, 0]  | [7, 5, 3] | [7, 4, 3] |
+| P1      | [2, 0, 0]  | [3, 2, 2] | [1, 2, 2] |
+| P2      | [3, 0, 2]  | [9, 0, 2] | [6, 0, 0] |
+| P3      | [2, 1, 1]  | [2, 2, 2] | [0, 1, 1] |
+| P4      | [0, 0, 2]  | [4, 3, 3] | [4, 3, 1] |
++---------+------------+-----------+-----------+
+
+Safety algorithm steps
++-----+-------------+------------+
+| Run | Work before | Work after |
++-----+-------------+------------+
+| P1  | [3, 3, 2]   | [5, 3, 2]  |
+| P3  | [5, 3, 2]   | [7, 4, 3]  |
+| P4  | [7, 4, 3]   | [7, 4, 5]  |
+| P0  | [7, 4, 5]   | [7, 5, 5]  |
+| P2  | [7, 5, 5]   | [10, 5, 7] |
++-----+-------------+------------+
+
+System is SAFE: P1 -> P3 -> P4 -> P0 -> P2
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: JSON file (blank = sample banker.json): 
+ 1) Safety check  2) Resource request  3) Deadlock detection
+Choice [1]: Process name (e.g. P1): Request vector (e.g. 1 0 2): 
+GRANTED: P1 request [1, 0, 2]; safe sequence P1 -> P3 -> P4 -> P0 -> P2
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: JSON file (blank = sample banker.json): 
+ 1) Safety check  2) Resource request  3) Deadlock detection
+Choice [1]: Use deadlocked sample? (y/n) [y]: 
+Deadlocked processes: P1, P2, P3, P4
+Wait-for cycle (indicative only, multi-instance resources): P1 -> P2 -> P3 -> P1
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Cylinder requests (blank = sample): Disk size in cylinders [200]: Head position [53]: Initial direction up/down [up]: 
+Head=53, cylinders=0..199, direction=up
++-----------+----------------+----------+----------------------------------+
+| Algorithm | Total movement | Avg seek | Service path                     |
++-----------+----------------+----------+----------------------------------+
+| FCFS      | 640            | 80.00    | 98 183 37 122 14 124 65 67       |
+| SSTF      | 236            | 29.50    | 65 67 37 14 98 122 124 183       |
+| SCAN      | 331            | 41.38    | 65 67 98 122 124 183 199 37 14   |
+| C-SCAN    | 382            | 47.75    | 65 67 98 122 124 183 199 0 14 37 |
+| LOOK      | 299            | 37.38    | 65 67 98 122 124 183 37 14       |
+| C-LOOK    | 322            | 40.25    | 65 67 98 122 124 183 14 37       |
++-----------+----------------+----------+----------------------------------+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Cylinder requests (blank = sample): Disk size in cylinders [200]: Head position [53]: Initial direction up/down [up]: Input error: Direction must be 'up' or 'down'
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Cylinder requests (blank = sample): Disk size in cylinders [200]: Head position [53]: Input error: head position must be <= 199, got 500
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+Host snapshot (via scripts/sysinfo.sh)
++---------------+-------+
+| Metric        | Value |
++---------------+-------+
+| cpus          | 1     |
+| mem_total_mb  | 3991  |
+| mem_free_mb   | 3757  |
+| disk_used_pct | 40    |
+| load_avg      | 0.08  |
++---------------+-------+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: 
+Log file : ./../logs/osim.log
+Entries  : 236
+  ERROR    3
+  INFO     215
+  WARNING  18
+Per module:
+  analysis   4
+  bashbridge 15
+  charts     20
+  dataio     63
+  deadlock   46
+  main       36
+  memory     17
+  scheduler  14
+  storage    21
+Latest warnings/errors:
+2026-11-28 03:34:43,859 | WARNING | main | invalid menu choice '9'
+2026-11-28 03:34:43,860 | WARNING | main | invalid menu choice 'abc'
+2026-11-28 03:34:43,860 | WARNING | main | input error in Process scheduling: P2 burst must be >= 1, got 0
+2026-11-28 03:34:43,862 | WARNING | main | input error in Disk scheduling: Direction must be 'up' or 'down'
+2026-11-28 03:34:43,862 | WARNING | main | input error in Disk scheduling: head position must be <= 199, got 500
+
+
+1) Process scheduling
+2) Memory management
+3) Deadlock (Banker's / detection)
+4) Disk scheduling
+5) Run full analysis + charts
+6) Host snapshot (Bash)
+7) Activity log summary (Bash)
+0) Exit
+Select: Goodbye.

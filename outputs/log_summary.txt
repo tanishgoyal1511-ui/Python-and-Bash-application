@@ -1,0 +1,21 @@
+Log file : scripts/../logs/osim.log
+Entries  : 237
+  ERROR    3
+  INFO     216
+  WARNING  18
+Per module:
+  analysis   4
+  bashbridge 16
+  charts     20
+  dataio     63
+  deadlock   46
+  main       36
+  memory     17
+  scheduler  14
+  storage    21
+Latest warnings/errors:
+2026-11-28 03:34:43,859 | WARNING | main | invalid menu choice '9'
+2026-11-28 03:34:43,860 | WARNING | main | invalid menu choice 'abc'
+2026-11-28 03:34:43,860 | WARNING | main | input error in Process scheduling: P2 burst must be >= 1, got 0
+2026-11-28 03:34:43,862 | WARNING | main | input error in Disk scheduling: Direction must be 'up' or 'down'
+2026-11-28 03:34:43,862 | WARNING | main | input error in Disk scheduling: head position must be <= 199, got 500
