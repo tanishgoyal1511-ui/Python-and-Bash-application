@@ -1,0 +1,12 @@
+2026-11-29 19:04:59,414 | INFO    | dataio | loaded C:\Users\goyal\OneDrive\Tanishq\os_simulator\data\memory.json
+2026-11-29 19:04:59,414 | INFO    | dataio | loaded C:\Users\goyal\OneDrive\Tanishq\os_simulator\data\banker.json
+2026-11-29 19:04:59,415 | INFO    | dataio | loaded C:\Users\goyal\OneDrive\Tanishq\os_simulator\data\disk.json
+2026-11-29 19:04:59,416 | INFO    | dataio | loaded C:\Users\goyal\OneDrive\Tanishq\os_simulator\data\processes_small.json
+2026-11-29 19:04:59,416 | INFO    | dataio | loaded 4 processes from C:\Users\goyal\OneDrive\Tanishq\os_simulator\data\processes_small.json
+2026-11-29 19:04:59,417 | INFO    | scheduler | compare_all: 4 processes, quantum=2
+2026-11-29 19:04:59,419 | INFO    | memory | page replacement: 20 refs, 3 frames
+2026-11-29 19:04:59,421 | INFO    | memory | contiguous allocation: 5 partitions, 4 requests
+2026-11-29 19:04:59,423 | INFO    | deadlock | deadlock detection: deadlocked=[]
+2026-11-29 19:04:59,424 | INFO    | deadlock | deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-29 19:04:59,425 | INFO    | storage | disk scheduling: 8 requests head=53 size=200 dir=up
+2026-11-29 19:05:08,388 | INFO    | bashbridge | script sysinfo.sh summary ok
